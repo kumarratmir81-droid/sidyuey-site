@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Личная страница СиДюея. Проекты, заметки и эксперименты.">
+<title>СиДюей — личная страница</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#19222d;--text:#eef4f8;--muted:#a5b4c5;--line:#30404f;--accent:#6ee7c1;--ink:#09251c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}body.light{color-scheme:light;--bg:#f4f7f8;--panel:#fff;--text:#17232d;--muted:#506272;--line:#d4dfe5;--accent:#08785a;--ink:#fff}
+.wrap{width:min(1050px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;gap:22px;min-height:72px;flex-wrap:wrap}.brand{font-size:20px;font-weight:800;color:var(--text);text-decoration:none;margin-right:auto}.brand span{color:var(--accent)}a{color:var(--accent)}nav a:not(.brand){color:var(--muted);text-decoration:none}a:hover{text-decoration:underline}button,.button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);padding:9px 15px;color:var(--text);background:var(--panel)}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.hero{padding:78px 0 65px;display:grid;grid-template-columns:1.5fr .8fr;align-items:center;gap:40px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}h1{font-size:clamp(40px,7vw,78px);line-height:1.05;letter-spacing:-.055em;margin:18px 0}p{color:var(--muted);margin:0 0 16px}.lead{font-size:clamp(17px,2.5vw,21px);max-width:590px}.button{display:inline-block;text-decoration:none;background:var(--accent);color:var(--ink);border:0;font-weight:700;margin-top:12px;padding:12px 20px}.graphic{aspect-ratio:1;border:1px solid var(--line);border-radius:28px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 35%,#215c50,#172c35 52%,#16212d)}.graphic:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:25px 25px}.mark{position:relative;font-size:clamp(50px,9vw,105px);font-weight:900;letter-spacing:-.1em;color:#a5f7de;text-shadow:0 0 35px #60e8be66}.section{padding:30px 0 46px;border-top:1px solid var(--line)}h2{font-size:30px;letter-spacing:-.035em;margin:0 0 18px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}.num{color:var(--accent);font:600 13px ui-monospace,monospace}h3{margin:10px 0 7px;font-size:20px}.card p{margin:0;font-size:15px}footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:42px 0;gap:22px}.graphic{max-width:260px;aspect-ratio:1.8}.cards{grid-template-columns:1fr}nav{gap:12px;padding:12px 0}.brand{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#top"><span>◈</span> СиДюей</a><a href="#projects">Разделы</a><a href="#about">О странице</a><button id="theme" type="button" aria-label="Переключить цветовую тему">Светлая тема</button></nav></header>
+<main class="wrap" id="top">
+<section class="hero"><div><div class="eyebrow"><span class="dot"></span>Личная страница</div><h1>Привет, я СиДюей.</h1><p class="lead">Здесь будут мои проекты, технические заметки и эксперименты с программированием.</p><a class="button" href="#projects">Посмотреть разделы ↓</a></div><div class="graphic" aria-hidden="true"><span class="mark">CJ</span></div></section>
+<section class="section" id="projects"><h2>Разделы</h2><div class="cards"><article class="card"><span class="num">01 / CODE</span><h3>Проекты</h3><p>Приложения, исходный код и заметки об их разработке.</p></article><article class="card"><span class="num">02 / LAB</span><h3>Лаборатория</h3><p>Технические расчёты, измерения и полезные материалы.</p></article><article class="card"><span class="num">03 / NOTES</span><h3>Заметки</h3><p>Короткие записи об идеях и находках.</p></article></div></section>
+<section class="section" id="about"><h2>О странице</h2><p>Это стартовая личная страница. Её можно редактировать прямо в репозитории и публиковать через GitHub Pages.</p></section>
+</main><footer><div class="wrap">СиДюей · Личная страница</div></footer>
+<script>
+const theme=document.getElementById('theme');
+function applyTheme(light){document.body.classList.toggle('light',light);theme.textContent=light?'Тёмная тема':'Светлая тема';theme.setAttribute('aria-pressed',String(light))}
+try{applyTheme(localStorage.getItem('light')==='1')}catch(e){applyTheme(false)}
+theme.addEventListener('click',()=>{const light=!document.body.classList.contains('light');applyTheme(light);try{localStorage.setItem('light',light?'1':'0')}catch(e){}});
+</script>
+</body>
+</html>

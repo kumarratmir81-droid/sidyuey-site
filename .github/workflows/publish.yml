@@ -1,0 +1,57 @@
+name: Publish Service Plus site
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '*.html'
+      - '*.css'
+      - '*.js'
+      - 'sp-asset-sources.json'
+      - 'sp-fetch-assets.py'
+      - '.github/workflows/publish.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: service-plus-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore public media
+        run: python3 sp-fetch-assets.py
+      - name: Save restored media in the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'sp-a-*'
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Service Plus media"
+            git push origin HEAD:main
+          fi
+      - name: Prepare Pages artifact
+        run: |
+          mkdir -p _site
+          find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.png' -o -name '*.gif' -o -name '*.webp' -o -name '*.svg' -o -name '*.pdf' \) -exec cp -t _site -- {} +
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
